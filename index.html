@@ -72,7 +72,28 @@
                 return;
             }
 
-            mensaje.textContent = "¡Registro exitoso!";
+           mensaje.textContent = "¡Registro exitoso!";
+
+setTimeout(() => {
+    document.querySelector(".registro").innerHTML = `
+        <h1>¡Bienvenido a Tienda XP!</h1>
+        <p>Tu registro fue exitoso.</p>
+
+        <h2>Nuestros productos</h2>
+
+        <div>
+            <h3>Producto 1</h3>
+            <p>Producto disponible</p>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div>
+            <h3>Producto 2</h3>
+            <p>Producto disponible</p>
+            <button>Agregar al carrito</button>
+        </div>
+    `;
+}, 1500);
         }
     </script>
 </body>
