@@ -12,3 +12,15 @@ function validarContrasena(contrasena) {
     return typeof contrasena === 'string' &&
            contrasena.length >= LONGITUD_MINIMA;
 }
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        validarCorreo,
+        validarContrasena
+    };
+}
+
+if (typeof window !== "undefined") {
+    window.validarCorreo = validarCorreo;
+    window.validarContrasena = validarContrasena;
+}
