@@ -84,17 +84,52 @@ setTimeout(() => {
         <div>
             <h3>Producto 1</h3>
             <p>Producto disponible</p>
-            <button>Agregar al carrito</button>
+            <button onclick="Agregar al carrito('Producto 1')">Agregar al carrito</button>
         </div>
 
         <div>
             <h3>Producto 2</h3>
             <p>Producto disponible</p>
-            <button>Agregar al carrito</button>
+            <button onclick="Agregar al carrito('Producto 2')">Agregar al carrito</button>
         </div>
+
+<h2>Mi carrito</h2>
+<ul id= "lista-carrito"></ul>
+<p id="total">Total:L 0.00</p>
+
     `;
 }, 1500);
         }
+        let carrito = [];
+
+function agregarAlCarrito(nombre) {
+    const precios = {
+        "Producto 1": 100,
+        "Producto 2": 150
+    };
+
+    let precio = precios[nombre];
+
+    if (precio === undefined) return;
+
+    carrito.push({nombre, precio});
+
+    let lista = document.getElementById("lista-carrito");
+    let total = document.getElementById("total");
+
+    lista.innerHTML = "";
+
+    let suma = 0;
+
+    carrito.forEach(producto => {
+        let elemento = document.createElement("li");
+        elemento.textContent = producto.nombre + " - L " + producto.precio.toFixed(2);
+        lista.appendChild(elemento);
+        suma += producto.precio;
+    });
+
+    total.textContent = "Total: L " + suma.toFixed(2);
+}
     </script>
 </body>
 </html>
