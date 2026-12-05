@@ -12,8 +12,3 @@ function validarContrasena(contrasena) {
     return typeof contrasena === 'string' &&
            contrasena.length >= LONGITUD_MINIMA;
 }
-// Exportar funciones
-module.exports = {
-    validarCorreo,
-    validarContrasena
-};
