@@ -27,4 +27,8 @@ assert.strictEqual(validarContrasena('1234'), false);
 //Pruebas de descuento
 assert.strictEqual(calcularDescuento(1000,10),900);
 
+assert.strictEqual(calcularDescuento(1000,0),1000);
+
+assert.strictEqual(calcularDescuento(1000,100),0);
+
 console.log('¡Todas las pruebas pasaron!');
