@@ -13,8 +13,17 @@ function validarPrecio(precio){
     return precio > 0;
 }
 
+function calcularEnvio(total){
+    if(total>1000){
+        return 0;
+    } else {
+        return 100;
+    }
+}
+
 module.exports = {
     calcularTotal,
     calcularDescuento,
-    validarPrecio
+    validarPrecio,
+    calcularEnvio
 };
