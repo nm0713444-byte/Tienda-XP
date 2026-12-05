@@ -4,11 +4,12 @@ function calcularTotal(carrito) {
     }, 0);
 }
 
-function calcularDescuento(total,porcentaje){
-    return total - (total*porcentaje/100);
+function calcularDescuento(total, porcentaje) {
+    const descuento = total * porcentaje / 100;
+    return total - descuento;
 }
 
-module.exports = { 
-    calcularTotal, 
+module.exports = {
+    calcularTotal,
     calcularDescuento
- };
+};
