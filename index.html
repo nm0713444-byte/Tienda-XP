@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tienda XP</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -37,9 +39,18 @@
         #mensaje {
             margin-top: 15px;
         }
+
+        .producto {
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
     </style>
 </head>
+
 <body>
+
     <div class="registro">
         <h2>Crear cuenta</h2>
         <p>Bienvenido a Tienda XP</p>
@@ -56,7 +67,10 @@
     </div>
 
     <script src="validaciones.js"></script>
+
     <script>
+        let carrito = [];
+
         function registrar() {
             const correo = document.getElementById("correo").value;
             const contrasena = document.getElementById("contrasena").value;
@@ -72,74 +86,77 @@
                 return;
             }
 
-           mensaje.textContent = "¡Registro exitoso!";
+            mensaje.textContent = "¡Registro exitoso!";
 
-setTimeout(() => {
-    document.querySelector(".registro").innerHTML = `
-        <h1>¡Bienvenido a Tienda XP!</h1>
-        <p>Tu registro fue exitoso.</p>
+            setTimeout(() => {
+                document.querySelector(".registro").innerHTML = `
+                    <h1>¡Bienvenido a Tienda XP!</h1>
+                    <p>Tu registro fue exitoso.</p>
 
-        <h2>Nuestros productos</h2>
+                    <h2>Nuestros productos</h2>
 
-        <div>
-            <h3>Producto 1</h3>
-            <p>Producto disponible</p>
-            <button onclick="agregarAlCarrito('Producto 1')">Agregar al carrito</button>
-        </div>
+                    <div class="producto">
+                        <h3>Producto 1</h3>
+                        <p>Precio: L 100.00</p>
+                        <button onclick="agregarAlCarrito('Producto 1')">
+                            Agregar al carrito
+                        </button>
+                    </div>
 
-        <div>
-            <h3>Producto 2</h3>
-            <p>Producto disponible</p>
-            <button onclick="agregarAlCarrito('Producto 2')">Agregar al carrito</button>
-        </div>
+                    <div class="producto">
+                        <h3>Producto 2</h3>
+                        <p>Precio: L 150.00</p>
+                        <button onclick="agregarAlCarrito('Producto 2')">
+                            Agregar al carrito
+                        </button>
+                    </div>
 
-<h2>Mi carrito</h2>
-<ul id= "lista-carrito"></ul>
-<p id="total">Total:L 0.00</p>
-
-    `;
-}, 1500);
+                    <h2>Mi carrito</h2>
+                    <ul id="lista-carrito"></ul>
+                    <p id="total">Total: L 0.00</p>
+                `;
+            }, 1500);
         }
-        let carrito = [];
 
-window.agregarAlCarrito = function(nombre) {
+        window.agregarAlCarrito = function(nombre) {
+            const precios = {
+                "Producto 1": 100,
+                "Producto 2": 150
+            };
 
-    const precios = {
-        "Producto 1": 100,
-        "Producto 2": 150
-    };
+            const precio = precios[nombre];
 
-    let precio = precios[nombre];
+            if (precio === undefined) {
+                alert("Producto no encontrado");
+                return;
+            }
 
-    if (precio === undefined) {
-        alert("Producto no encontrado");
-        return;
-    }
+            carrito.push({
+                nombre: nombre,
+                precio: precio
+            });
 
-    carrito.push({
-        nombre: nombre,
-        precio: precio
-    });
+            const lista = document.getElementById("lista-carrito");
+            const total = document.getElementById("total");
 
-    let lista = document.getElementById("lista-carrito");
-    let total = document.getElementById("total");
+            lista.innerHTML = "";
 
-    lista.innerHTML = "";
+            let suma = 0;
 
-    let suma = 0;
+            carrito.forEach(function(producto) {
+                const elemento = document.createElement("li");
 
-    carrito.forEach(function(producto) {
+                elemento.textContent =
+                    producto.nombre + " - L " +
+                    producto.precio.toFixed(2);
 
-        let elemento = document.createElement("li");
+                lista.appendChild(elemento);
+                suma += producto.precio;
+            });
 
-        elemento.textContent =
-            producto.nombre + " - L " +
-            producto.precio.toFixed(2);
+            total.textContent = "Total: L " + suma.toFixed(2);
+        };
+    </script>
 
-        lista.appendChild(elemento);
-
-        suma += producto.precio;
-    });
-
-    total.textContent = "Total: L " + suma.toFixed(2);
-};
+</body>
+</html>
