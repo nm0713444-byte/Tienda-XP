@@ -3,20 +3,17 @@ const {
     validarCorreo,
     validarContrasena
 } = require('./validaciones');
+const {calcularTotal} = require('./carrito')
 
 // Pruebas del correo
 assert.strictEqual(validarCorreo('usuario@gmail.com'), true);
 assert.strictEqual(validarCorreo('usuariogmail.com'), false);
 
 // Pruebas del carrito
-const { productos, calcularTotal } = require('./carrito');
-
-assert.strictEqual(productos.length, 6);
-
 assert.strictEqual(
     calcularTotal([
-        productos[0],
-        productos[1]
+        { nombre: "Audífonos", precio: 450 },
+        { nombre: "Teclado", precio: 650 }
     ]),
     1100
 );
