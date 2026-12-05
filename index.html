@@ -313,3 +313,11 @@ function actualizarCarrito() {
 
     total.textContent = "Total: L " + suma.toFixed(2);
 }
+
+window.eliminarDelCarrito=function(indice){
+    carrito.splice(indice,1);
+    actualizarCarrito();
+}
+</script>
+</body>
+</html>
