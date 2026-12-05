@@ -199,12 +199,11 @@
 
                 <div class="productos">
                     ${productos.map((producto, indice) => `
-                        <div class="producto">
-                            <div class="imagen-producto">
-                                ${producto.imagen}
-                            </div>
-
-                            <h3>${producto.nombre}</h3>
+                        <img
+    src="${producto.imagen}"
+    alt="${producto.nombre}"
+    style="width:100%; height:160px; object-fit:contain; display:block;"
+>
 
                             <p class="precio">
                                 L ${producto.precio.toFixed(2)}
