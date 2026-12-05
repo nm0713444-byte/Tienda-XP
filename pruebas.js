@@ -3,7 +3,7 @@ const {
     validarCorreo,
     validarContrasena
 } = require('./validaciones');
-const {calcularTotal, calcularDescuento} = require('./carrito')
+const {calcularTotal, calcularDescuento, validarPrecio} = require('./carrito')
 
 // Pruebas del correo
 assert.strictEqual(validarCorreo('usuario@gmail.com'), true);
@@ -30,5 +30,10 @@ assert.strictEqual(calcularDescuento(1000,10),900);
 assert.strictEqual(calcularDescuento(1000,0),1000);
 
 assert.strictEqual(calcularDescuento(1000,100),0);
+
+//Pruebas de validacion de precios
+assert.strictEqual(validarPrecio(100),true);
+assert.strictEqual(validarPrecio(-5),false);
+assert.strictEqual(validarPrecio(0),false);
 
 console.log('¡Todas las pruebas pasaron!');

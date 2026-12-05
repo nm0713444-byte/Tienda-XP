@@ -9,7 +9,12 @@ function calcularDescuento(total, porcentaje) {
     return total - descuento;
 }
 
+function validarPrecio(precio){
+    return precio > 0;
+}
+
 module.exports = {
     calcularTotal,
-    calcularDescuento
+    calcularDescuento,
+    validarPrecio
 };
