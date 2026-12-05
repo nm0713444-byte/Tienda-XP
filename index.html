@@ -3,22 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda XP</title>
+    <title>Tienda XP - Tecnología</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f1f3f8;
-            display: flex;
-            justify-content: center;
-            padding: 50px;
+            margin: 0;
+            padding: 25px;
         }
 
         .registro {
             background: white;
             padding: 30px;
             border-radius: 12px;
-            width: 320px;
+            width: 100%;
+            max-width: 850px;
+            margin: 30px auto;
             box-shadow: 0 3px 12px #ccc;
         }
 
@@ -26,7 +31,11 @@
             width: 100%;
             padding: 12px;
             margin-top: 12px;
-            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input {
+            border: 1px solid #ccc;
         }
 
         button {
@@ -34,17 +43,62 @@
             color: white;
             border: none;
             cursor: pointer;
+            font-weight: bold;
         }
 
-        #mensaje {
-            margin-top: 15px;
+        button:hover {
+            background: #40319c;
+        }
+
+        h1, h2 {
+            color: #40319c;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
         }
 
         .producto {
+            background: #f8f8fc;
             border: 1px solid #ddd;
-            padding: 12px;
-            margin-top: 15px;
-            border-radius: 8px;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .imagen-producto {
+            font-size: 55px;
+            margin: 12px;
+        }
+
+        .precio {
+            color: #5945c5;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .carrito {
+            background: #f8f8fc;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        #lista-carrito li {
+            margin: 10px 0;
+        }
+
+        #total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #40319c;
         }
     </style>
 </head>
@@ -52,8 +106,12 @@
 <body>
 
     <div class="registro">
+        <div class="encabezado">
+            <h1>TIENDA XP</h1>
+            <p>Tu tienda de tecnología</p>
+        </div>
+
         <h2>Crear cuenta</h2>
-        <p>Bienvenido a Tienda XP</p>
 
         <input id="correo" type="email"
                placeholder="Correo electrónico">
@@ -71,7 +129,40 @@
     <script>
         let carrito = [];
 
-        function registrar() {
+        const productos = [
+            {
+                nombre: "Audífonos Bluetooth",
+                precio: 450,
+                imagen: "🎧"
+            },
+            {
+                nombre: "Teclado Gamer",
+                precio: 650,
+                imagen: "⌨️"
+            },
+            {
+                nombre: "Mouse Inalámbrico",
+                precio: 300,
+                imagen: "🖱️"
+            },
+            {
+                nombre: "Reloj Inteligente",
+                precio: 850,
+                imagen: "⌚"
+            },
+            {
+                nombre: "Parlante Bluetooth",
+                precio: 550,
+                imagen: "🔊"
+            },
+            {
+                nombre: "Cargador USB-C",
+                precio: 250,
+                imagen: "🔌"
+            }
+        ];
+
+        window.registrar = function() {
             const correo = document.getElementById("correo").value;
             const contrasena = document.getElementById("contrasena").value;
             const mensaje = document.getElementById("mensaje");
@@ -82,60 +173,70 @@
             }
 
             if (!validarContrasena(contrasena)) {
-                mensaje.textContent = "La contraseña debe tener 8 caracteres";
+                mensaje.textContent =
+                    "La contraseña debe tener 8 caracteres";
                 return;
             }
 
             mensaje.textContent = "¡Registro exitoso!";
 
             setTimeout(() => {
-                document.querySelector(".registro").innerHTML = `
-                    <h1>¡Bienvenido a Tienda XP!</h1>
-                    <p>Tu registro fue exitoso.</p>
-
-                    <h2>Nuestros productos</h2>
-
-                    <div class="producto">
-                        <h3>Producto 1</h3>
-                        <p>Precio: L 100.00</p>
-                        <button onclick="agregarAlCarrito('Producto 1')">
-                            Agregar al carrito
-                        </button>
-                    </div>
-
-                    <div class="producto">
-                        <h3>Producto 2</h3>
-                        <p>Precio: L 150.00</p>
-                        <button onclick="agregarAlCarrito('Producto 2')">
-                            Agregar al carrito
-                        </button>
-                    </div>
-
-                    <h2>Mi carrito</h2>
-                    <ul id="lista-carrito"></ul>
-                    <p id="total">Total: L 0.00</p>
-                `;
-            }, 1500);
+                mostrarTienda();
+            }, 1000);
         };
 
-        window.agregarAlCarrito = function(nombre) {
-            const precios = {
-                "Producto 1": 100,
-                "Producto 2": 150
-            };
+        function mostrarTienda() {
+            const contenedor = document.querySelector(".registro");
 
-            const precio = precios[nombre];
+            contenedor.innerHTML = `
+                <div class="encabezado">
+                    <h1>¡Bienvenido a Tienda XP!</h1>
+                    <p>Encuentra los mejores productos tecnológicos.</p>
+                </div>
 
-            if (precio === undefined) {
-                alert("Producto no encontrado");
+                <h2>Nuestro catálogo</h2>
+
+                <div class="productos">
+                    ${productos.map((producto, indice) => `
+                        <div class="producto">
+                            <div class="imagen-producto">
+                                ${producto.imagen}
+                            </div>
+
+                            <h3>${producto.nombre}</h3>
+
+                            <p class="precio">
+                                L ${producto.precio.toFixed(2)}
+                            </p>
+
+                            <button onclick="agregarAlCarrito(${indice})">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    `).join("")}
+                </div>
+
+                <div class="carrito">
+                    <h2>🛒 Mi carrito</h2>
+                    <ul id="lista-carrito"></ul>
+                    <p id="total">Total: L 0.00</p>
+                </div>
+            `;
+        }
+
+        window.agregarAlCarrito = function(indice) {
+            const producto = productos[indice];
+
+            if (!producto) {
                 return;
             }
 
-            carrito.push({
-                nombre: nombre,
-                precio: precio
-            });
+            carrito.push(producto);
 
+            actualizarCarrito();
+        };
+
+        function actualizarCarrito() {
             const lista = document.getElementById("lista-carrito");
             const total = document.getElementById("total");
 
@@ -151,11 +252,13 @@
                     producto.precio.toFixed(2);
 
                 lista.appendChild(elemento);
+
                 suma += producto.precio;
             });
 
-            total.textContent = "Total: L " + suma.toFixed(2);
-        };
+            total.textContent =
+                "Total: L " + suma.toFixed(2);
+        }
     </script>
 
 </body>
