@@ -4,4 +4,11 @@ function calcularTotal(carrito) {
     }, 0);
 }
 
-module.exports = { calcularTotal };
+function calcularDescuento(total,porcentaje){
+    return total - (total*porcentaje/100);
+}
+
+module.exports = { 
+    calcularTotal, 
+    calcularDescuento
+ };
