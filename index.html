@@ -6,6 +6,55 @@
     <title>Tienda XP - Tecnología</title>
 
     <style>
+        #factura {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+#factura h2 {
+    text-align: center;
+}
+
+.factura-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.factura-tabla th,
+.factura-tabla td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.factura-tabla th {
+    background: #5945c5;
+    color: white;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #factura,
+    #factura * {
+        visibility: visible;
+    }
+
+    #factura {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+}
         * {
             box-sizing: border-box;
         }
@@ -322,6 +371,11 @@ body {
                         Envío: L 0.00<br>
                         <strong>Total: L 0.00</strong>
                     </div>
+                    <button onclick="finalizarCompra()">
+    Finalizar compra e imprimir factura
+</button>
+
+<div id="factura"></div>
 
                 </div>
             `;
@@ -392,6 +446,69 @@ body {
 
             actualizarCarrito();
         };
+
+        window.finalizarCompra = function() {
+
+    if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    const subtotal = carrito.reduce(
+        (total, producto) => total + producto.precio, 0
+    );
+
+    const descuento = subtotal >= 1000 ? 100 : 0;
+    const envio = subtotal >= 1500 ? 0 : 100;
+    const totalFinal = subtotal - descuento + envio;
+
+    const fecha = new Date().toLocaleString("es-HN");
+
+    const factura = document.getElementById("factura");
+
+    factura.innerHTML = `
+        <h2>TIENDA XP</h2>
+        <h3>FACTURA DE COMPRA</h3>
+
+        <p><strong>Fecha:</strong> ${fecha}</p>
+        <p><strong>Número de factura:</strong> ${Date.now()}</p>
+
+        <hr>
+
+        <h3>Productos comprados</h3>
+
+        <table class="factura-tabla">
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+            </tr>
+
+            ${carrito.map(producto => `
+                <tr>
+                    <td>${producto.nombre}</td>
+                    <td>L ${producto.precio.toFixed(2)}</td>
+                </tr>
+            `).join("")}
+        </table>
+
+        <p>Subtotal: L ${subtotal.toFixed(2)}</p>
+        <p>Descuento: L ${descuento.toFixed(2)}</p>
+        <p>Envío: ${envio === 0 ? "Gratis" : "L " + envio.toFixed(2)}</p>
+
+        <h2>Total: L ${totalFinal.toFixed(2)}</h2>
+
+        <hr>
+        <p style="text-align:center">
+            ¡Gracias por comprar en Tienda XP!
+        </p>
+    `;
+
+    factura.style.display = "block";
+
+    setTimeout(() => {
+        window.print();
+    }, 300);
+};
 
     </script>
 
