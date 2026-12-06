@@ -118,64 +118,171 @@ body {
 .registro:has(#correo) > button:hover {
     background: #1d6266;
 }
-/* Imágenes más pequeñas */
-.imagen-producto {
-    width: 100%;
-    height: 125px;
-    object-fit: contain;
-    background: white;
-    border-radius: 8px;
-    padding: 5px;
+/* ===== DISEÑO GENERAL ===== */
+
+body {
+    display: block;
+    font-family: Arial, sans-serif;
+    background: #f1effb;
+    margin: 0;
+    padding: 25px;
 }
 
-/* Tarjetas compactas */
-.producto {
+/* ===== INGRESO DE USUARIO ===== */
+
+.registro:has(#correo) {
+    max-width: 390px;
+    padding: 28px;
+    margin: 45px auto;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(50, 35, 100, 0.15);
+}
+
+.registro:has(#correo) .encabezado h1 {
+    color: #49339b;
+    font-size: 30px;
+}
+
+.registro:has(#correo) input {
+    width: 100%;
     padding: 12px;
-    border-radius: 12px;
-    background: #ffffff;
+    border: 1px solid #d8d0ed;
+    border-radius: 8px;
+}
+
+.registro:has(#correo) > button {
+    background: #5945c5;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.registro:has(#correo) > button:hover {
+    background: #40319c;
+}
+
+/* ===== CATÁLOGO: TRES PRODUCTOS ===== */
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.producto {
+    background: white;
     border: 1px solid #e3ddf5;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
     box-shadow: 0 3px 10px rgba(50, 30, 100, 0.08);
 }
 
-.producto h3 {
-    font-size: 16px;
-    color: #30245f;
+.imagen-producto {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    background: #f8f7fc;
+    border-radius: 8px;
 }
 
-/* Botones elegantes */
+.producto h3 {
+    color: #30245f;
+    font-size: 15px;
+}
+
+.precio {
+    color: #5945c5;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* ===== BOTONES DE PRODUCTOS ===== */
+
 .producto button {
     background: #5945c5;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 7px;
     padding: 10px;
     font-size: 13px;
     font-weight: bold;
-    cursor: pointer;
 }
 
 .producto button:hover {
     background: #40319c;
 }
 
-/* Botón eliminar */
+/* ===== CARRITO ===== */
+
+.carrito {
+    background: white;
+    border: 1px solid #e0d9f3;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 28px;
+    box-shadow: 0 4px 14px rgba(50, 30, 100, 0.08);
+}
+
+.carrito h2 {
+    color: #49339b;
+    border-bottom: 2px solid #eee9fa;
+    padding-bottom: 12px;
+}
+
+#lista-carrito li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+#total {
+    background: #f5f2ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* ===== BOTÓN ELIMINAR ===== */
+
 .boton-eliminar {
-    background: #c94c68 !important;
+    background: #d95770 !important;
     color: white;
     border: none;
     border-radius: 7px;
     padding: 7px 10px;
-    font-size: 12px;
 }
 
-/* Botón finalizar compra */
-.boton-finalizar {
-    background: #287f83;
+/* ===== BOTÓN FACTURA ===== */
+
+button[onclick="finalizarCompra()"] {
+    background: #218b83;
     color: white;
     border: none;
     border-radius: 9px;
-    padding: 12px 16px;
+    padding: 12px 18px;
+    margin-top: 15px;
+    font-size: 14px;
     font-weight: bold;
+    cursor: pointer;
+}
+
+button[onclick="finalizarCompra()"]:hover {
+    background: #176c66;
+}
+
+/* ===== PANTALLAS PEQUEÑAS ===== */
+
+@media (max-width: 650px) {
+    .productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .productos {
+        grid-template-columns: 1fr;
+    }
 }
     </style>
 </head>
