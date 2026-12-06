@@ -81,59 +81,42 @@
     }
 }
         /* Nuevo diseño para el ingreso */
+/* Diseño compacto de ingreso */
 body {
-    background: linear-gradient(135deg, #21164d, #5945c5, #9279e8);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: linear-gradient(135deg, #21164d, #5945c5);
 }
 
 .registro:has(#correo) {
-    max-width: 430px;
-    padding: 40px;
-    border-radius: 22px;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 16px;
     background: white;
-    box-shadow: 0 15px 40px rgba(20, 10, 60, 0.3);
+    box-shadow: 0 10px 30px rgba(20, 10, 60, 0.25);
 }
 
 .registro:has(#correo) .encabezado h1 {
-    font-size: 34px;
-    letter-spacing: 2px;
-    color: #5945c5;
-}
-
-.registro:has(#correo) .encabezado p {
-    color: #777;
-}
-
-.registro:has(#correo) h2 {
-    font-size: 21px;
+    color: #49339b;
+    font-size: 29px;
+    letter-spacing: 1px;
 }
 
 .registro:has(#correo) input {
-    padding: 15px;
-    border: 1px solid #ded8f5;
-    border-radius: 10px;
-    outline: none;
-    transition: 0.3s;
-}
-
-.registro:has(#correo) input:focus {
-    border-color: #5945c5;
-    box-shadow: 0 0 0 3px rgba(89, 69, 197, 0.12);
+    padding: 11px;
+    margin-top: 10px;
+    border: 1px solid #d5ccef;
+    border-radius: 8px;
 }
 
 .registro:has(#correo) > button {
-    padding: 15px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #5945c5, #9279e8);
-    font-size: 16px;
+    padding: 11px;
+    border-radius: 8px;
+    background: #287f83;
+    color: white;
+    font-size: 15px;
 }
 
 .registro:has(#correo) > button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(89, 69, 197, 0.3);
+    background: #1d6266;
 }
     </style>
 </head>
