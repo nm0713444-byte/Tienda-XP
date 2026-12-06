@@ -38,141 +38,48 @@
 }
 
 @media print {
-    body * {
-        visibility: hidden;
+
+    @page {
+        size: A4;
+        margin: 12mm;
     }
 
-    #factura,
+    body {
+        display: block !important;
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body * {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .registro,
+    .carrito,
+    #factura {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        position: static !important;
+    }
+
     #factura * {
-        visibility: visible;
+        display: revert !important;
+        visibility: visible !important;
     }
 
     #factura {
-        display: block !important;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
+        page-break-before: avoid;
+        page-break-after: avoid;
     }
 }
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f3f8;
-            margin: 0;
-            padding: 25px;
-        }
-
-        .registro {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 850px;
-            margin: 30px auto;
-            box-shadow: 0 3px 12px #ccc;
-        }
-
-        input, button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 12px;
-            border-radius: 6px;
-        }
-
-        input {
-            border: 1px solid #ccc;
-        }
-
-        button {
-            background: #5945c5;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #40319c;
-        }
-
-        h1, h2 {
-            color: #40319c;
-        }
-
-        .encabezado {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .productos {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .producto {
-            background: #f8f8fc;
-            border: 1px solid #ddd;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            min-width: 0;
-        }
-
-        .imagen-producto {
-            display: block;
-            width: 100%;
-            height: 160px;
-            object-fit: contain;
-            background: white;
-            border-radius: 8px;
-        }
-
-        .precio {
-            color: #5945c5;
-            font-size: 19px;
-            font-weight: bold;
-        }
-
-        .carrito {
-            background: #f8f8fc;
-            margin-top: 30px;
-            padding: 20px;
-            border-radius: 10px;
-        }
-
-        #lista-carrito li {
-            margin: 10px 0;
-        }
-
-        #total {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #40319c;
-        }
-
-        .boton-eliminar {
-            width: auto;
-            padding: 7px 12px;
-            margin-left: 10px;
-            background: #d94343;
-        }
-
-        @media (max-width: 650px) {
-            .productos {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 400px) {
-            .productos {
-                grid-template-columns: 1fr;
-            }
-        }
         /* Nuevo diseño para el ingreso */
 body {
     background: linear-gradient(135deg, #21164d, #5945c5, #9279e8);
