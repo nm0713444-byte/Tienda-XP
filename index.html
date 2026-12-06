@@ -61,31 +61,27 @@
 
         .productos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
         }
 
         .producto {
             background: #f8f8fc;
             border: 1px solid #ddd;
-            padding: 18px;
+            padding: 15px;
             border-radius: 10px;
             text-align: center;
+            min-width: 0;
         }
 
         .imagen-producto {
-    display: block;
-    width: 100%;
-    height: 140px;
-    object-fit: contain;
-    background: white;
-    border-radius: 8px;
-    margin: 0 auto 10px;
-}
-.producto {
-    overflow: hidden;
-    min-width: 0;
-}
+            display: block;
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+        }
 
         .precio {
             color: #5945c5;
@@ -105,52 +101,36 @@
         }
 
         #total {
-            font-size: 20px;
-            font-weight: bold;
+            font-size: 18px;
+            line-height: 1.8;
             color: #40319c;
         }
-        .productos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-}
 
-.producto {
-    background: #f8f8fc;
-    border: 1px solid #ddd;
-    padding: 15px;
-    border-radius: 10px;
-    text-align: center;
-    min-width: 0;
-}
+        .boton-eliminar {
+            width: auto;
+            padding: 7px 12px;
+            margin-left: 10px;
+            background: #d94343;
+        }
 
-.imagen-producto {
-    display: block;
-    width: 100%;
-    height: 160px;
-    object-fit: contain;
-    background: white;
-    border-radius: 8px;
-}
+        @media (max-width: 650px) {
+            .productos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
 
-@media (max-width: 650px) {
-    .productos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 400px) {
-    .productos {
-        grid-template-columns: 1fr;
-    }
-}
+        @media (max-width: 400px) {
+            .productos {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <div class="registro">
+
         <div class="encabezado">
             <h1>TIENDA XP</h1>
             <p>Tu tienda de tecnología</p>
@@ -167,49 +147,53 @@
         <button onclick="registrar()">Registrarme</button>
 
         <p id="mensaje"></p>
+
     </div>
 
     <script src="validaciones.js"></script>
-    
 
     <script>
+
+        // Carrito de compras
         let carrito = [];
 
-      const productos = [
-    {
-        nombre: "Audífonos Bluetooth",
-        precio: 450,
-        imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
-    },
-    {
-        nombre: "Teclado Gamer",
-        precio: 650,
-        imagen: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"
-    },
-    {
-        nombre: "Mouse Inalámbrico",
-        precio: 300,
-        imagen: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
-    },
-    {
-        nombre: "Reloj Inteligente",
-        precio: 850,
-        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-    },
-    {
-        nombre: "Parlante Bluetooth",
-        precio: 550,
-        imagen: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
-    },
-    {
-        nombre: "Cargador USB-C",
-        precio: 250,
-        imagen: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"
-    }
-];
-    
+        // Catálogo de productos
+        const productos = [
+            {
+                nombre: "Audífonos Bluetooth",
+                precio: 450,
+                imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+            },
+            {
+                nombre: "Teclado Gamer",
+                precio: 650,
+                imagen: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"
+            },
+            {
+                nombre: "Mouse Inalámbrico",
+                precio: 300,
+                imagen: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
+            },
+            {
+                nombre: "Reloj Inteligente",
+                precio: 850,
+                imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+            },
+            {
+                nombre: "Parlante Bluetooth",
+                precio: 550,
+                imagen: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
+            },
+            {
+                nombre: "Cargador USB-C",
+                precio: 250,
+                imagen: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"
+            }
+        ];
 
+        // Registro de usuario
         window.registrar = function() {
+
             const correo = document.getElementById("correo").value;
             const contrasena = document.getElementById("contrasena").value;
             const mensaje = document.getElementById("mensaje");
@@ -232,7 +216,9 @@
             }, 1000);
         };
 
+        // Mostrar tienda
         function mostrarTienda() {
+
             const contenedor = document.querySelector(".registro");
 
             contenedor.innerHTML = `
@@ -244,13 +230,17 @@
                 <h2>Nuestro catálogo</h2>
 
                 <div class="productos">
+
                     ${productos.map((producto, indice) => `
-    <div class="producto">
-        <img
-            class="imagen-producto"
-            src="${producto.imagen}"
-            alt="${producto.nombre}"
-        >
+                        <div class="producto">
+
+                            <img
+                                class="imagen-producto"
+                                src="${producto.imagen}"
+                                alt="${producto.nombre}"
+                            >
+
+                            <h3>${producto.nombre}</h3>
 
                             <p class="precio">
                                 L ${producto.precio.toFixed(2)}
@@ -259,19 +249,32 @@
                             <button onclick="agregarAlCarrito(${indice})">
                                 Agregar al carrito
                             </button>
+
                         </div>
                     `).join("")}
+
                 </div>
 
                 <div class="carrito">
+
                     <h2>🛒 Mi carrito</h2>
+
                     <ul id="lista-carrito"></ul>
-                    <p id="total">Total: L 0.00</p>
+
+                    <div id="total">
+                        Subtotal: L 0.00<br>
+                        Descuento: L 0.00<br>
+                        Envío: L 0.00<br>
+                        <strong>Total: L 0.00</strong>
+                    </div>
+
                 </div>
             `;
         }
 
+        // Agregar productos
         window.agregarAlCarrito = function(indice) {
+
             const producto = productos[indice];
 
             if (!producto) {
@@ -282,7 +285,8 @@
 
             actualizarCarrito();
         };
-function actualizarCarrito() {
+
+      function actualizarCarrito() {
     const lista = document.getElementById("lista-carrito");
     const total = document.getElementById("total");
 
@@ -299,7 +303,7 @@ function actualizarCarrito() {
 
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar";
-        botonEliminar.style.width = "auto";
+        botonEliminar.className = "boton-eliminar";
 
         botonEliminar.onclick = function() {
             eliminarDelCarrito(indice);
@@ -311,13 +315,11 @@ function actualizarCarrito() {
         subtotal += producto.precio;
     });
 
-    // Calcular descuento
     let descuento = subtotal >= 1000 ? 100 : 0;
 
-    // Calcular envío
-    let envio = subtotal >= 1500 ? 0 : 100;
+    let envio = subtotal === 0 ? 0 :
+                subtotal >= 1500 ? 0 : 100;
 
-    // Calcular total
     let totalFinal = subtotal - descuento + envio;
 
     total.innerHTML = `
@@ -328,27 +330,15 @@ function actualizarCarrito() {
     `;
 }
 
-window.eliminarDelCarrito = function(indice) {
-    carrito.splice(indice, 1);
-    actualizarCarrito();
-};
-        botonEliminar.onclick = function() {
-            eliminarDelCarrito(indice);
+        // Eliminar productos
+        window.eliminarDelCarrito = function(indice) {
+
+            carrito.splice(indice, 1);
+
+            actualizarCarrito();
         };
 
-        elemento.appendChild(botonEliminar);
-        lista.appendChild(elemento);
+    </script>
 
-        suma += producto.precio;
-    });
-
-    total.textContent = "Total: L " + suma.toFixed(2);
-}
-
-window.eliminarDelCarrito=function(indice){
-    carrito.splice(indice,1);
-    actualizarCarrito();
-}
-</script>
 </body>
 </html>
